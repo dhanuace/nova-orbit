@@ -1,0 +1,962 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA ORBIT — Luxury Space Travel &amp; Cosmic Voyages</title>
+   <link rel="icon" type="image/x-icon" href="vecteezy_ai-generated-realistic-saturn-planet-isolated-image_42382207.png">
+  <meta name="description" content="Experience bespoke orbital suites, lunar flybys, and deep-space observatories with NOVA ORBIT." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons 1.11 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Custom Stylesheet -->
+ <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Animated Cursor (Desktop / Pointer) -->
+  <div id="custom-cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="custom-cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading NOVA ORBIT">
+    <div class="preloader-inner">
+      <div class="preloader-orbit" aria-hidden="true"></div>
+      <div class="preloader-brand">NOVA ORBIT</div>
+      <div id="preloader-counter" class="preloader-counter">00%</div>
+      <div class="preloader-bar-track">
+        <div id="preloader-bar-fill" class="preloader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Easter Egg Toast Banner -->
+  <div id="easter-egg-banner" class="easter-egg-banner" role="status" aria-live="polite">
+    <i class="bi bi-stars me-2" aria-hidden="true"></i>
+    <span id="easter-egg-text">Warp Drive Engaged — Supernova Overdrive Active!</span>
+  </div>
+
+  <!-- 1. Sticky Navbar -->
+  <header id="main-navbar" class="navbar navbar-expand-lg fixed-top nova-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#hero" aria-label="NOVA ORBIT Home">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="7" stroke="url(#novaGrad)" stroke-width="2.2" />
+          <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(-24 16 16)" stroke="#38bdf8" stroke-width="1.5" />
+          <circle cx="25" cy="9" r="2.3" fill="#f59e0b" />
+          <defs>
+            <linearGradient id="novaGrad" x1="6" y1="6" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38bdf8" />
+              <stop offset="1" stop-color="#818cf8" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-wordmark">NOVA ORBIT</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button
+          id="theme-toggle"
+          type="button"
+          class="btn btn-icon-glass"
+          aria-label="Toggle light and dark theme"
+          title="Toggle theme"
+        >
+          <i id="theme-icon" class="bi bi-sun-fill" aria-hidden="true"></i>
+        </button>
+
+        <button
+            id="audio-toggle"
+            type="button"
+            class="btn btn-icon-glass"
+            aria-label="Unmute ambient lofi audio"
+            aria-pressed="false"
+            title="Toggle lofi audio"
+        >
+        <i id="audio-icon" class="bi bi-volume-mute-fill" aria-hidden="true"></i>
+        </button>
+        <audio id="lofi-audio" src="space_lofi.mp3" loop preload="metadata"></audio>
+
+        <a href="#contact" class="btn btn-nova-primary btn-sm d-none d-sm-inline-flex align-items-center gap-1 magnetic-btn">
+          <span>Reserve</span>
+          <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+        </a>
+
+        <button
+          class="navbar-toggler nova-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#novaNavMenu"
+          aria-controls="novaNavMenu"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="collapse navbar-collapse order-lg-2" id="novaNavMenu" aria-label="Primary Navigation">
+        <ul class="navbar-nav mx-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#mission">Mission</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experiences">Experiences</a></li>
+          <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#process">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="smooth-content">
+    <!-- 2. Hero Section with 3D Three.js Scene -->
+    <section id="hero" class="hero-section d-flex align-items-center position-relative overflow-hidden">
+      <div class="hero-aurora" data-parallax="0.15" aria-hidden="true"></div>
+      <canvas id="hero-canvas" class="hero-canvas" aria-label="Interactive 3D exoplanet and starfield"></canvas>
+
+      <div class="container position-relative z-2 pt-5">
+        <div class="row align-items-center min-vh-90 py-5">
+          <div class="col-lg-7">
+            <div class="hero-badge mb-3 gs-hero-stagger">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>ORBITAL DEPARTURES OPEN FOR 2027–2028</span>
+            </div>
+
+            <h1 id="hero-headline" class="hero-title gs-hero-stagger" data-split-text>
+              Beyond the Horizon. Designed for Silence.
+            </h1>
+
+            <p class="hero-subtext mt-4 mb-4 gs-hero-stagger">
+              Step aboard whispered-quiet zero-gravity sanctuaries, private lunar flybys, and high-altitude
+              stratospheric lounges crafted with aerospace precision and five-star hospitality.
+            </p>
+
+            <div class="d-flex flex-wrap align-items-center gap-3 gs-hero-stagger">
+              <a href="#destinations" class="btn btn-nova-primary btn-lg magnetic-btn">
+                <span>Explore Destinations</span>
+                <i class="bi bi-compass ms-2" aria-hidden="true"></i>
+              </a>
+              <a href="#pricing" class="btn btn-nova-ghost btn-lg magnetic-btn">
+                <span>View Voyages</span>
+              </a>
+            </div>
+
+            <div class="hero-meta mt-5 pt-3 d-flex flex-wrap gap-4 gs-hero-stagger">
+              <div>
+                <div class="meta-label">APOGEE ALTITUDE</div>
+                <div class="meta-value">420 km – 384,400 km</div>
+              </div>
+              <div>
+                <div class="meta-label">CABIN ACOUSTICS</div>
+                <div class="meta-value">24 dBA Whisper Class</div>
+              </div>
+              <div>
+                <div class="meta-label">INTERACTION</div>
+                <div class="meta-value">Drag / Move Pointer in 3D</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#mission" class="scroll-cue" aria-label="Scroll down to Mission section">
+        <span>SCROLL</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- 3. About / Mission Section -->
+    <section id="mission" class="section-padding position-relative">
+      <div class="floating-shape shape-one" data-parallax="-0.12" aria-hidden="true"></div>
+      <div class="container">
+        <div class="row gy-5 align-items-center">
+          <div class="col-lg-6 gs-reveal">
+            <div class="section-kicker">OUR MISSION</div>
+            <h2 class="section-title mt-2">
+              Redefining human perspective above Earth’s curvature.
+            </h2>
+            <p class="section-lead mt-3">
+              At NOVA ORBIT, we believe spaceflight should feel less like a sterile test flight and more like
+              entering a serene private yacht suspended among stars. Every vessel pairs radiation-shielded
+              panoramic glass with calm, unhurried pacing.
+            </p>
+            <p class="text-secondary-custom">
+              Our mission unites seasoned orbital engineers, Michelin-trained culinary directors, and restorative
+              wellness specialists so travelers return grounded, clear-minded, and transformed.
+            </p>
+          </div>
+
+          <div class="col-lg-6 gs-reveal">
+            <div class="glass-card p-4 p-md-5 tilt-card position-relative">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <span class="mono-tag">FLIGHT DOSSIER // NO-09</span>
+                <span class="badge-glow">100% NOMINAL</span>
+              </div>
+
+              <div class="mission-pillars">
+                <div class="pillar-item">
+                  <div class="pillar-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
+                  <div>
+                    <h3 class="h6 mb-1">Triple-Redundant Life Systems</h3>
+                    <p class="mb-0 small text-secondary-custom">Autonomous environmental monitoring with continuous ground-and-relay telemetry.</p>
+                  </div>
+                </div>
+
+                <div class="pillar-item">
+                  <div class="pillar-icon"><i class="bi bi-brightness-high" aria-hidden="true"></i></div>
+                  <div>
+                    <h3 class="h6 mb-1">Circadian Light Architecture</h3>
+                    <p class="mb-0 small text-secondary-custom">Adaptive warm-to-starlight cabin lighting tailored for deep orbital rest.</p>
+                  </div>
+                </div>
+
+                <div class="pillar-item">
+                  <div class="pillar-icon"><i class="bi bi-globe2" aria-hidden="true"></i></div>
+                  <div>
+                    <h3 class="h6 mb-1">Low-Soot Bio-Propulsion</h3>
+                    <p class="mb-0 small text-secondary-custom">Engineered for minimal atmospheric footprint and reusable coastal spaceports.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Services / Experiences Section (6+ Cards with 3D Tilt) -->
+    <section id="experiences" class="section-padding section-alt position-relative">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5 gy-3">
+          <div class="col-lg-7 gs-reveal">
+            <div class="section-kicker">CURATED EXPERIENCES</div>
+            <h2 class="section-title mt-2">Six signature ways to command the cosmos.</h2>
+          </div>
+          <div class="col-lg-4 gs-reveal">
+            <p class="text-secondary-custom mb-0">
+              Hover any card to inspect its 3D depth plane. Each experience is tailored to your pace and curiosity.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Card 1 -->
+          <div class="col-md-6 col-lg-4 gs-stagger-card">
+            <article class="glass-card experience-card tilt-card h-100 p-4">
+              <div class="card-icon-box"><i class="bi bi-moon-stars" aria-hidden="true"></i></div>
+              <h3 class="h5 mt-4">Zero-G Sanctuary Suites</h3>
+              <p class="text-secondary-custom small mb-3">
+                Floating acoustic pods with magnetic tether bedding, soft ambient warmth, and uninterrupted Earthrise views.
+              </p>
+              <span class="mono-link">APOGEE: 420 KM</span>
+            </article>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col-md-6 col-lg-4 gs-stagger-card">
+            <article class="glass-card experience-card tilt-card h-100 p-4">
+              <div class="card-icon-box"><i class="bi bi-cup-hot" aria-hidden="true"></i></div>
+              <h3 class="h5 mt-4">Orbital Gastronomy</h3>
+              <p class="text-secondary-custom small mb-3">
+                Surface-tension tasting menus, micro-encapsulated aromatics, and bespoke non-alcoholic botanical infusions.
+              </p>
+              <span class="mono-link">CHEF-CURATED // 7 COURSES</span>
+            </article>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col-md-6 col-lg-4 gs-stagger-card">
+            <article class="glass-card experience-card tilt-card h-100 p-4">
+              <div class="card-icon-box"><i class="bi bi-camera" aria-hidden="true"></i></div>
+              <h3 class="h5 mt-4">Deep-Field Astrophotography</h3>
+              <p class="text-secondary-custom small mb-3">
+                Stabilized external optical mounts and guided exposure sessions capturing aurora curtains and Milky Way lanes.
+              </p>
+              <span class="mono-link">RAW TELEMETRY INCLUDED</span>
+            </article>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="col-md-6 col-lg-4 gs-stagger-card">
+            <article class="glass-card experience-card tilt-card h-100 p-4">
+              <div class="card-icon-box"><i class="bi bi-soundwave" aria-hidden="true"></i></div>
+              <h3 class="h5 mt-4">Celestial Sound Bath</h3>
+              <p class="text-secondary-custom small mb-3">
+                Bone-conduction harmonic resonance paired with slow breathing protocols to melt tension in weightlessness.
+              </p>
+              <span class="mono-link">432 HZ / BINAURAL SUITE</span>
+            </article>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="col-md-6 col-lg-4 gs-stagger-card">
+            <article class="glass-card experience-card tilt-card h-100 p-4">
+              <div class="card-icon-box"><i class="bi bi-binoculars" aria-hidden="true"></i></div>
+              <h3 class="h5 mt-4">Private Cupola Lounges</h3>
+              <p class="text-secondary-custom small mb-3">
+                Reserve a two-hour private window watch with your partner or small group as continents drift below.
+              </p>
+              <span class="mono-link">270° QUARTZ DOME</span>
+            </article>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="col-md-6 col-lg-4 gs-stagger-card">
+            <article class="glass-card experience-card tilt-card h-100 p-4">
+              <div class="card-icon-box"><i class="bi bi-person-hearts" aria-hidden="true"></i></div>
+              <h3 class="h5 mt-4">Astronaut Flight Mentors</h3>
+              <p class="text-secondary-custom small mb-3">
+                Fly alongside veteran mission commanders who share orbital mechanics, history, and personal flight stories.
+              </p>
+              <span class="mono-link">1:4 COMMANDER RATIO</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Destinations Showcase (Horizontal Scroller + Flip Cards) -->
+    <section id="destinations" class="section-padding position-relative">
+      <div class="floating-shape shape-two" data-parallax="0.14" aria-hidden="true"></div>
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-4 gy-3">
+          <div class="col-lg-7 gs-reveal">
+            <div class="section-kicker">DESTINATIONS</div>
+            <h2 class="section-title mt-2">Iconic corridors beyond the atmosphere.</h2>
+          </div>
+          <div class="col-lg-5 gs-reveal d-flex flex-wrap justify-content-lg-end align-items-center gap-2">
+            <span class="small text-secondary-custom me-2">Click any card to flip specs</span>
+            <button id="dest-prev" type="button" class="btn btn-icon-glass" aria-label="Scroll destinations left">
+              <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            </button>
+            <button id="dest-next" type="button" class="btn btn-icon-glass" aria-label="Scroll destinations right">
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="destinations-track" class="destinations-scroller d-flex gap-4 pb-3" tabindex="0" aria-label="Destinations horizontal showcase">
+          <!-- Destination 1 -->
+          <div class="destination-slot flex-shrink-0">
+            <div class="flip-card" role="button" tabindex="0" aria-label="Aetheris Orbital Ring destination card, click to flip">
+              <div class="flip-card-inner">
+                <div class="flip-card-front glass-card p-4 d-flex flex-column justify-content-between dest-grad-1">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="mono-tag">CORRIDOR 01</span>
+                    <i class="bi bi-arrow-repeat text-info" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <h3 class="h4 mb-2">Aetheris Orbital Ring</h3>
+                    <p class="small text-secondary-custom mb-3">
+                      Our flagship low-Earth station featuring rotating partial-gravity promenades and sunrise lounges.
+                    </p>
+                    <div class="d-flex justify-content-between small mono-meta">
+                      <span>5 DAYS</span>
+                      <span>420 KM ALT</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flip-card-back glass-card p-4 d-flex flex-column justify-content-between">
+                  <div>
+                    <span class="mono-tag">FLIGHT TELEMETRY</span>
+                    <h4 class="h5 mt-2">Aetheris Orbital Ring</h4>
+                    <ul class="list-unstyled small text-secondary-custom mt-3 mb-0 spec-list">
+                      <li><strong>Orbits per day:</strong> 15.5 Earth cycles</li>
+                      <li><strong>Gravity option:</strong> 0.0g to 0.35g ring</li>
+                      <li><strong>Suite count:</strong> 18 panoramic pods</li>
+                    </ul>
+                  </div>
+                  <a href="#pricing" class="btn btn-nova-ghost btn-sm w-100">Select Voyage</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Destination 2 -->
+          <div class="destination-slot flex-shrink-0">
+            <div class="flip-card" role="button" tabindex="0" aria-label="Selene Halo Flyby destination card, click to flip">
+              <div class="flip-card-inner">
+                <div class="flip-card-front glass-card p-4 d-flex flex-column justify-content-between dest-grad-2">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="mono-tag">CORRIDOR 02</span>
+                    <i class="bi bi-arrow-repeat text-info" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <h3 class="h4 mb-2">Selene Halo Flyby</h3>
+                    <p class="small text-secondary-custom mb-3">
+                      Sweep within 110 km of the lunar craters and watch Earth shrink into a luminous sapphire marble.
+                    </p>
+                    <div class="d-flex justify-content-between small mono-meta">
+                      <span>7 DAYS</span>
+                      <span>384,400 KM</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flip-card-back glass-card p-4 d-flex flex-column justify-content-between">
+                  <div>
+                    <span class="mono-tag">FLIGHT TELEMETRY</span>
+                    <h4 class="h5 mt-2">Selene Halo Flyby</h4>
+                    <ul class="list-unstyled small text-secondary-custom mt-3 mb-0 spec-list">
+                      <li><strong>Trajectory:</strong> Free-return figure-eight</li>
+                      <li><strong>Closest approach:</strong> 110 km lunar limb</li>
+                      <li><strong>Crew limit:</strong> 6 guests max</li>
+                    </ul>
+                  </div>
+                  <a href="#pricing" class="btn btn-nova-ghost btn-sm w-100">Select Voyage</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Destination 3 -->
+          <div class="destination-slot flex-shrink-0">
+            <div class="flip-card" role="button" tabindex="0" aria-label="Aurora Polar Arc destination card, click to flip">
+              <div class="flip-card-inner">
+                <div class="flip-card-front glass-card p-4 d-flex flex-column justify-content-between dest-grad-3">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="mono-tag">CORRIDOR 03</span>
+                    <i class="bi bi-arrow-repeat text-info" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <h3 class="h4 mb-2">Aurora Polar Arc</h3>
+                    <p class="small text-secondary-custom mb-3">
+                      High-inclination polar passes timed for geomagnetic storms—glide above emerald and violet curtains.
+                    </p>
+                    <div class="d-flex justify-content-between small mono-meta">
+                      <span>4 DAYS</span>
+                      <span>82° INCLINATION</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flip-card-back glass-card p-4 d-flex flex-column justify-content-between">
+                  <div>
+                    <span class="mono-tag">FLIGHT TELEMETRY</span>
+                    <h4 class="h5 mt-2">Aurora Polar Arc</h4>
+                    <ul class="list-unstyled small text-secondary-custom mt-3 mb-0 spec-list">
+                      <li><strong>Window:</strong> Autumn &amp; Spring equinoxes</li>
+                      <li><strong>Viewports:</strong> Overhead zenith skylights</li>
+                      <li><strong>Focus:</strong> Night-sky &amp; aurora craft</li>
+                    </ul>
+                  </div>
+                  <a href="#pricing" class="btn btn-nova-ghost btn-sm w-100">Select Voyage</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Destination 4 -->
+          <div class="destination-slot flex-shrink-0">
+            <div class="flip-card" role="button" tabindex="0" aria-label="Helios Lagrange Outpost destination card, click to flip">
+              <div class="flip-card-inner">
+                <div class="flip-card-front glass-card p-4 d-flex flex-column justify-content-between dest-grad-4">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="mono-tag">CORRIDOR 04</span>
+                    <i class="bi bi-arrow-repeat text-info" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <h3 class="h4 mb-2">Helios Observatory</h3>
+                    <p class="small text-secondary-custom mb-3">
+                      An ultra-quiet deep-sky sanctuary with zero city light scatter and unblinking starfields.
+                    </p>
+                    <div class="d-flex justify-content-between small mono-meta">
+                      <span>10 DAYS</span>
+                      <span>DEEP ORBIT</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flip-card-back glass-card p-4 d-flex flex-column justify-content-between">
+                  <div>
+                    <span class="mono-tag">FLIGHT TELEMETRY</span>
+                    <h4 class="h5 mt-2">Helios Observatory</h4>
+                    <ul class="list-unstyled small text-secondary-custom mt-3 mb-0 spec-list">
+                      <li><strong>Optics:</strong> 60cm private deep-sky scope</li>
+                      <li><strong>Wellness:</strong> Private sleep &amp; sensory lab</li>
+                      <li><strong>Launch site:</strong> Equatorial Spaceport</li>
+                    </ul>
+                  </div>
+                  <a href="#pricing" class="btn btn-nova-ghost btn-sm w-100">Select Voyage</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Statistics Section with Animated Counters -->
+    <section id="stats" class="section-padding section-alt">
+      <div class="container">
+        <div class="glass-card p-4 p-md-5 gs-reveal">
+          <div class="row g-4 text-center">
+            <div class="col-6 col-lg-3">
+              <div class="stat-number" data-target="148" data-suffix="+">0+</div>
+              <div class="stat-label mt-1">Completed Orbital Missions</div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-number" data-target="99.98" data-decimals="2" data-suffix="%">0%</div>
+              <div class="stat-label mt-1">Life-Support Uptime</div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-number" data-target="1240" data-suffix="">0</div>
+              <div class="stat-label mt-1">Private Travelers Flown</div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-number" data-target="28" data-prefix="v" data-suffix="">0</div>
+              <div class="stat-label mt-1">Mach Peak Ascent Velocity</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Timeline / "How It Works" Section with Scroll-Linked Animation -->
+    <section id="process" class="section-padding position-relative">
+      <div class="container">
+        <div class="text-center max-w-2xl mx-auto mb-5 gs-reveal">
+          <div class="section-kicker">HOW IT WORKS</div>
+          <h2 class="section-title mt-2">From coastal sanctuary to weightless orbit.</h2>
+          <p class="text-secondary-custom mt-2">
+            Scroll through our four-stage preparation and flight rhythm.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper position-relative mx-auto">
+          <div class="timeline-rail" aria-hidden="true">
+            <div id="timeline-rail-fill" class="timeline-rail-fill"></div>
+          </div>
+
+          <div class="timeline-step gs-timeline-item">
+            <div class="timeline-badge">01</div>
+            <div class="glass-card p-4 timeline-card">
+              <span class="mono-tag">WEEKS 1–4</span>
+              <h3 class="h5 mt-2">Bespoke Health &amp; G-Tolerance Calibration</h3>
+              <p class="text-secondary-custom small mb-0">
+                Complete a calm, unhurried biometric assessment and gentle centrifuge familiarization at our coastal retreat.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-step gs-timeline-item">
+            <div class="timeline-badge">02</div>
+            <div class="glass-card p-4 timeline-card">
+              <span class="mono-tag">DAY BEFORE LAUNCH</span>
+              <h3 class="h5 mt-2">Spaceport Arrival &amp; Suit Tailoring</h3>
+              <p class="text-secondary-custom small mb-0">
+                Settle into your oceanfront launch villa, meet your flight commander, and test your lightweight pressure-adaptive suit.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-step gs-timeline-item">
+            <div class="timeline-badge">03</div>
+            <div class="glass-card p-4 timeline-card">
+              <span class="mono-tag">MISSION PHASE</span>
+              <h3 class="h5 mt-2">Smooth Ascent &amp; Orbital Immersion</h3>
+              <p class="text-secondary-custom small mb-0">
+                Experience progressive thrust into silence, unbuckle into weightlessness, and enjoy curated dining and sky observation.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-step gs-timeline-item">
+            <div class="timeline-badge">04</div>
+            <div class="glass-card p-4 timeline-card">
+              <span class="mono-tag">REENTRY &amp; BEYOND</span>
+              <h3 class="h5 mt-2">Precision Splashdown &amp; Re-Entry Spa</h3>
+              <p class="text-secondary-custom small mb-0">
+                Glide back through the upper atmosphere, touch down gently, and unwind with hydrotherapy and flight telemetry archives.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Pricing Section (3 Plans, Middle Highlighted, Monthly/Yearly Toggle) -->
+    <section id="pricing" class="section-padding section-alt">
+      <div class="container">
+        <div class="text-center max-w-2xl mx-auto mb-5 gs-reveal">
+          <div class="section-kicker">VOYAGE MEMBERSHIPS &amp; PASSES</div>
+          <h2 class="section-title mt-2">Transparent tiers for every horizon.</h2>
+          <p class="text-secondary-custom mt-2">
+            Switch between <strong>Monthly Retainer</strong> and <strong>Annual Pass</strong> (save 20% on membership privileges).
+          </p>
+
+          <!-- Billing Toggle -->
+          <div class="billing-toggle-wrap d-inline-flex align-items-center gap-3 mt-3 p-2 glass-card">
+            <span id="label-monthly" class="billing-label active">Monthly</span>
+            <button
+              id="billing-switch"
+              type="button"
+              class="billing-switch"
+              role="switch"
+              aria-checked="false"
+              aria-label="Toggle between monthly and annual pricing"
+            >
+              <span class="billing-switch-thumb"></span>
+            </button>
+            <span id="label-annual" class="billing-label">
+              Annual <span class="badge-save">-20%</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <!-- Plan 1 -->
+          <div class="col-lg-4 gs-stagger-card">
+            <div class="glass-card pricing-card p-4 p-xl-5 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="mono-tag">TIER 01 // STRATOSPHERE</div>
+                <h3 class="h4 mt-2">Horizon</h3>
+                <p class="text-secondary-custom small">
+                  Ideal for first-time cosmic explorers seeking a refined sub-orbital &amp; high-altitude introduction.
+                </p>
+                <div class="price-box my-4">
+                  <span class="currency">$</span>
+                  <span class="price-value" data-monthly="18500" data-annual="14800">18,500</span>
+                  <span class="price-period" data-monthly="/ mo" data-annual="/ yr">/ mo</span>
+                </div>
+                <ul class="list-unstyled pricing-features small">
+                  <li><i class="bi bi-check2 text-info me-2" aria-hidden="true"></i>Priority launch window scheduling</li>
+                  <li><i class="bi bi-check2 text-info me-2" aria-hidden="true"></i>2-night coastal spaceport villa stay</li>
+                  <li><i class="bi bi-check2 text-info me-2" aria-hidden="true"></i>Biometric &amp; flight prep briefing</li>
+                  <li><i class="bi bi-check2 text-info me-2" aria-hidden="true"></i>4K mission telemetry reel</li>
+                </ul>
+              </div>
+              <a href="#contact" class="btn btn-nova-ghost w-100 mt-4 magnetic-btn">Request Horizon Dossier</a>
+            </div>
+          </div>
+
+          <!-- Plan 2 (Highlighted Middle Plan) -->
+          <div class="col-lg-4 gs-stagger-card">
+            <div class="glass-card pricing-card pricing-featured p-4 p-xl-5 h-100 d-flex flex-column justify-content-between position-relative">
+              <div class="featured-ribbon">MOST POPULAR</div>
+              <div>
+                <div class="mono-tag text-info">TIER 02 // ORBITAL SUITE</div>
+                <h3 class="h4 mt-2">Odyssey</h3>
+                <p class="text-secondary-custom small">
+                  Our signature multi-day Aetheris Orbital Ring voyage with private cupola access and orbital dining.
+                </p>
+                <div class="price-box my-4">
+                  <span class="currency">$</span>
+                  <span class="price-value" data-monthly="42000" data-annual="33600">42,000</span>
+                  <span class="price-period" data-monthly="/ mo" data-annual="/ yr">/ mo</span>
+                </div>
+                <ul class="list-unstyled pricing-features small">
+                  <li><i class="bi bi-check2 text-info me-2" aria-hidden="true"></i>5-day Aetheris Orbital Ring residence</li>
+                  <li><i class="bi bi-check2 text-info me-2" aria-hidden="true"></i>Private 2-hour cupola observation slot</li>
+                  <li><i class="bi bi-check2 text-info me-2" aria-hidden="true"></i>7-course zero-G culinary tasting</li>
+                  <li><i class="bi bi-check2 text-info me-2" aria-hidden="true"></i>Dedicated astronaut flight mentor</li>
+                </ul>
+              </div>
+              <a href="#contact" class="btn btn-nova-primary w-100 mt-4 magnetic-btn">Reserve Odyssey Voyage</a>
+            </div>
+          </div>
+
+          <!-- Plan 3 -->
+          <div class="col-lg-4 gs-stagger-card">
+            <div class="glass-card pricing-card p-4 p-xl-5 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="mono-tag">TIER 03 // DEEP CORRIDOR</div>
+                <h3 class="h4 mt-2">Sovereign</h3>
+                <p class="text-secondary-custom small">
+                  Bespoke lunar flyby &amp; Helios observatory charter for private families, founders, and collectors.
+                </p>
+                <div class="price-box my-4">
+                  <span class="currency">$</span>
+                  <span class="price-value" data-monthly="96000" data-annual="76800">96,000</span>
+                  <span class="price-period" data-monthly="/ mo" data-annual="/ yr">/ mo</span>
+                </div>
+                <ul class="list-unstyled pricing-features small">
+                  <li><i class="bi bi-check2 text-info me-2" aria-hidden="true"></i>Selene Halo or Helios deep-orbit access</li>
+                  <li><i class="bi bi-check2 text-info me-2" aria-hidden="true"></i>Private cabin charter &amp; custom itinerary</li>
+                  <li><i class="bi bi-check2 text-info me-2" aria-hidden="true"></i>Custom astrophotography suite &amp; archive</li>
+                  <li><i class="bi bi-check2 text-info me-2" aria-hidden="true"></i>24/7 concierge &amp; family mission link</li>
+                </ul>
+              </div>
+              <a href="#contact" class="btn btn-nova-ghost w-100 mt-4 magnetic-btn">Inquire for Charter</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Testimonials Carousel -->
+    <section id="testimonials" class="section-padding">
+      <div class="container">
+        <div class="text-center max-w-2xl mx-auto mb-5 gs-reveal">
+          <div class="section-kicker">TRAVELER REFLECTIONS</div>
+          <h2 class="section-title mt-2">Stories from above the atmosphere.</h2>
+        </div>
+
+        <div id="novaTestimonialCarousel" class="carousel slide glass-card p-4 p-md-5 max-w-3xl mx-auto gs-reveal" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active text-center">
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <blockquote class="testimonial-quote">
+                Watching a solar eclipse skim across the Indian Ocean in complete stillness rewired how I think
+                about time, craft, and home. Every detail on NOVA ORBIT felt effortless.
+              </blockquote>
+              <div class="mt-4">
+                <div class="fw-semibold">Dr. Hannah Lindqvist</div>
+                <div class="small text-secondary-custom">Architectural Acoustician — Aetheris Ring, Mission 042</div>
+              </div>
+            </div>
+
+            <div class="carousel-item text-center">
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <blockquote class="testimonial-quote">
+                The preparation felt calm and restorative rather than rushed. Floating beside the quartz cupola at
+                midnight while auroras danced below is a memory my family will treasure forever.
+              </blockquote>
+              <div class="mt-4">
+                <div class="fw-semibold">Kenji Takahashi</div>
+                <div class="small text-secondary-custom">Industrial Designer — Aurora Polar Arc, Mission 068</div>
+              </div>
+            </div>
+
+            <div class="carousel-item text-center">
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <blockquote class="testimonial-quote">
+                From the whispered cabin acoustics to the warm herbal infusions served in weightlessness, NOVA ORBIT
+                delivered true sanctuary at four hundred kilometers up.
+              </blockquote>
+              <div class="mt-4">
+                <div class="fw-semibold">Camille Laurent</div>
+                <div class="small text-secondary-custom">Botanical Perfumer — Odyssey Charter, Mission 109</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
+            <button class="btn btn-icon-glass" type="button" data-bs-target="#novaTestimonialCarousel" data-bs-slide="prev" aria-label="Previous testimonial">
+              <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="carousel-indicators position-static m-0 gap-2">
+              <button type="button" data-bs-target="#novaTestimonialCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+              <button type="button" data-bs-target="#novaTestimonialCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+              <button type="button" data-bs-target="#novaTestimonialCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <button class="btn btn-icon-glass" type="button" data-bs-target="#novaTestimonialCarousel" data-bs-slide="next" aria-label="Next testimonial">
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ Accordion -->
+    <section id="faq" class="section-padding section-alt">
+      <div class="container">
+        <div class="text-center max-w-2xl mx-auto mb-5 gs-reveal">
+          <div class="section-kicker">FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="section-title mt-2">Clear answers before lift-off.</h2>
+        </div>
+
+        <div class="accordion nova-accordion max-w-3xl mx-auto gs-reveal" id="novaFaqAccordion">
+          <div class="accordion-item glass-card mb-3">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                Do I need prior astronaut or pilot training to fly with NOVA ORBIT?
+              </button>
+            </h3>
+            <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#novaFaqAccordion">
+              <div class="accordion-body text-secondary-custom">
+                No pilot license or prior spaceflight experience is required. Our autonomous flight systems and onboard
+                commanders handle navigation while you complete a tailored four-week wellness and cabin familiarization program.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item glass-card mb-3">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                How does NOVA ORBIT handle motion comfort and space adaptation?
+              </button>
+            </h3>
+            <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#novaFaqAccordion">
+              <div class="accordion-body text-secondary-custom">
+                Cabins feature horizon-stabilized viewports, vestibular conditioning protocols during training, and
+                gentle botanical remedies approved by our flight physicians.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item glass-card mb-3">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                Can I reschedule my launch window if weather or solar activity shifts?
+              </button>
+            </h3>
+            <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#novaFaqAccordion">
+              <div class="accordion-body text-secondary-custom">
+                Yes. Every reservation includes flexible launch-window protection at no extra penalty when atmospheric or
+                space-weather conditions call for an adjusted departure.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item glass-card">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                What is included in the post-flight archive?
+              </button>
+            </h3>
+            <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#novaFaqAccordion">
+              <div class="accordion-body text-secondary-custom">
+                You receive high-resolution orbital imagery, flight-path telemetry logs, personal journal recordings, and a
+                commemorative titanium flight medallion.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Contact / Newsletter Section with Client-Side Validation -->
+    <section id="contact" class="section-padding">
+      <div class="container">
+        <div class="glass-card p-4 p-md-5 max-w-3xl mx-auto gs-reveal">
+          <div class="row gy-4 align-items-center">
+            <div class="col-lg-5">
+              <div class="section-kicker">PRIVATE CONCIERGE &amp; DISPATCH</div>
+              <h2 class="h3 mt-2">Begin your orbital inquiry.</h2>
+              <p class="text-secondary-custom small mt-2 mb-0">
+                Request a mission dossier or subscribe to quarterly launch dispatches. No spam—only celestial milestones.
+              </p>
+            </div>
+
+            <div class="col-lg-7">
+              <form id="nova-contact-form" novalidate>
+                <div class="mb-3">
+                  <label for="guestName" class="form-label small">Full Name</label>
+                  <input type="text" class="form-control nova-input" id="guestName" placeholder="Aria Vance" required minlength="2" />
+                  <div class="invalid-feedback">Please enter your name (at least 2 characters).</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="guestEmail" class="form-label small">Email Address</label>
+                  <input type="email" class="form-control nova-input" id="guestEmail" placeholder="aria@example.com" required />
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="guestVoyage" class="form-label small">Preferred Corridor</label>
+                  <select class="form-select nova-input" id="guestVoyage" required>
+                    <option value="" selected disabled>Choose a destination or dispatch</option>
+                    <option value="Aetheris Orbital Ring">Aetheris Orbital Ring (5 Days)</option>
+                    <option value="Selene Halo Flyby">Selene Halo Flyby (7 Days)</option>
+                    <option value="Aurora Polar Arc">Aurora Polar Arc (4 Days)</option>
+                    <option value="Quarterly Dispatch Only">Quarterly Launch Dispatch Only</option>
+                  </select>
+                  <div class="invalid-feedback">Please select an option.</div>
+                </div>
+
+                <div class="form-check mb-4">
+                  <input class="form-check-input" type="checkbox" id="guestConsent" required />
+                  <label class="form-check-label small text-secondary-custom" for="guestConsent">
+                    I agree to receive mission briefings and understand this demo simulates submission locally.
+                  </label>
+                  <div class="invalid-feedback">Please confirm your preference before submitting.</div>
+                </div>
+
+                <button type="submit" class="btn btn-nova-primary w-100 magnetic-btn">
+                  <span>Transmit Inquiry</span>
+                  <i class="bi bi-send ms-2" aria-hidden="true"></i>
+                </button>
+              </form>
+
+              <!-- Success State -->
+              <div id="form-success-box" class="form-success-box text-center py-4 d-none" role="status" aria-live="polite">
+                <div class="success-check-circle mx-auto mb-3">
+                  <i class="bi bi-check-lg" aria-hidden="true"></i>
+                </div>
+                <h3 class="h5">Signal Received</h3>
+                <p id="form-success-message" class="small text-secondary-custom mb-3">
+                  Your dossier request has been logged locally.
+                </p>
+                <button id="reset-form-btn" type="button" class="btn btn-nova-ghost btn-sm">
+                  Send Another Inquiry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Footer -->
+  <footer class="nova-footer py-5">
+    <div class="container">
+      <div class="row gy-4 justify-content-between align-items-start">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="brand-wordmark">NOVA ORBIT</span>
+          </div>
+          <p class="small text-secondary-custom mb-3">
+            Crafting serene journeys into orbit and beyond. Tip: try clicking the background or entering the classic Konami code.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="#hero" class="btn btn-icon-glass" aria-label="NOVA ORBIT on X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+            <a href="#hero" class="btn btn-icon-glass" aria-label="NOVA ORBIT on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a href="#hero" class="btn btn-icon-glass" aria-label="NOVA ORBIT on YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+            <a href="#hero" class="btn btn-icon-glass" aria-label="NOVA ORBIT on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Explore</div>
+          <ul class="list-unstyled footer-links small">
+            <li><a href="#mission">Mission</a></li>
+            <li><a href="#experiences">Experiences</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#process">How It Works</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <div class="footer-heading">Voyages</div>
+          <ul class="list-unstyled footer-links small">
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#testimonials">Reflections</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Concierge</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 d-flex flex-lg-column align-items-center align-items-lg-end justify-content-between">
+          <button id="back-to-top" type="button" class="btn btn-nova-ghost btn-sm magnetic-btn" aria-label="Back to top">
+            <span>Back to Top</span>
+            <i class="bi bi-arrow-up ms-1" aria-hidden="true"></i>
+          </button>
+          <p class="small text-secondary-custom mt-lg-4 mb-0">
+            © <span id="copyright-year">2026</span> NOVA ORBIT. Fictional showcase.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="scene.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
